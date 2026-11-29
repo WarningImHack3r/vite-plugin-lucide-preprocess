@@ -377,8 +377,7 @@ describe("Modules parsing", () => {
 	});
 });
 
-const modulesConversionRegex =
-	/^export \{ default as (\S+) } from ["'][^\/]+\/(\S+)\.[A-Za-z\d]+/gm;
+const modulesConversionRegex = /^export \{ default as (\S+) } from ["'][^/]+\/(\S+)\.[A-Za-z\d]+/gm;
 const aliasesConversionRegex =
 	/\/\/ (\S+) aliases\n[\S\s\n]+? as \S+ } from ["'].+\/(\S+)\.[A-Za-z\d]+/g;
 
@@ -395,12 +394,12 @@ describe("Icon component name conversion", async () => {
 		expect(aliases.length).toBeGreaterThan(0);
 	});
 
-	test.for(modules)("Regular imports: $1 -> $2", ([_, component, dashedName]) => {
+	test.for(modules)("Regular imports: $1 -> $2", ([_, component, dashedName], { expect }) => {
 		expect(iconCompToDashed(component)).eq(dashedName);
 	});
 
 	// Rename the condition in the renaming script if you change the name of that test(s)!
-	test.for(aliases)("Alias imports: $1 from $2", ([_, component, dashedName]) => {
+	test.for(aliases)("Alias imports: $1 from $2", ([_, component, dashedName], { expect }) => {
 		expect(renamedReplacements[dashedName] ?? dashedName).eq(iconCompToDashed(component));
 	});
 

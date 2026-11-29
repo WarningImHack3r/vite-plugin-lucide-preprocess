@@ -31,7 +31,7 @@
 		"build": "tsc",
 		"typecheck": "tsc --noEmit",
 		"prepublishOnly": "vp run build",
-		"lint": "vp fmt --check . && publint",
+		"lint": "vp lint && vp fmt --check && publint",
 		"prepare": "vp config"
 	},
 	"exports": {
