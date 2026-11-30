@@ -164,6 +164,7 @@ export default {
 	home: "house",
 	"ice-cream": "ice-cream-cone",
 	"ice-cream-2": "ice-cream-bowl",
+	"ice-hockey": "hockey-stick",
 	indent: "list-indent-increase",
 	"indent-decrease": "list-indent-decrease",
 	"indent-increase": "list-indent-increase",
