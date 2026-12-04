@@ -19,6 +19,10 @@
 			"matchUpdateTypes": ["patch"],
 			"matchCurrentVersion": "!/^0/",
 			"automerge": true
+		},
+		{
+			"matchPackageNames": ["pnpm"],
+			"allowedVersions": "<12"
 		}
 	]
 }
