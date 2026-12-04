@@ -29,8 +29,10 @@ while benefiting from tree-shaking optimizations.** “Correct” imports will b
 
 > [!NOTE]
 > The plugin is primarily intended for `@lucide/svelte`, but it works with
-> any Lucide package using Vite.
-> If it doesn't support a Lucide implementation,
+> any Lucide package using Vite, namely `@lucide/astro`, `@lucide/solid`,
+> `@lucide/svelte`, `lucide-react`, `lucide-solid`, and `lucide-svelte`.
+> If it doesn't support a Lucide implementation you believe should be supported
+> (e.g.: supports individual icon import),
 > [please open an issue](https://github.com/WarningImHack3r/vite-plugin-lucide-preprocess).
 
 ### Credits and opinion

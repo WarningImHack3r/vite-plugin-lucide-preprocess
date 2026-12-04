@@ -1,12 +1,15 @@
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vite-plus/test";
 import {
-	frameworkImportPath,
 	iconCompToDashed,
 	importsMatcher,
 	plugin,
-	rawModulesToLists
+	rawModulesToLists,
+	supportedLibraries
 } from "../src/plugin.js";
 import renamedReplacements from "../src/renamedModules.js";
+import { devDependencies } from "../package.json" with { type: "json" };
 
 describe("Regex matching", () => {
 	test("single import statement", () => {
@@ -428,7 +431,7 @@ describe("Framework matching", () => {
 		expect(matches).toHaveLength(0);
 	});
 
-	test("lucide package", () => {
+	test("lucide packages", () => {
 		const code = `import { Icon1 } from "lucide-preact";`;
 		const matches = [...code.matchAll(importsMatcher)];
 		expect(matches).not.toBe(null);
@@ -437,14 +440,7 @@ describe("Framework matching", () => {
 		expect(matches[0][5]).toBe("preact");
 	});
 
-	test("lucide lab", () => {
-		const code = `import { burger } from "@lucide/lab"`;
-		const matches = [...code.matchAll(importsMatcher)];
-		expect(matches).not.toBe(null);
-		expect(matches).toHaveLength(0);
-	});
-
-	test("new lucide packages", () => {
+	test("scoped lucide packages", () => {
 		const code = `import { Icon1 } from "@lucide/svelte"`;
 		const matches = [...code.matchAll(importsMatcher)];
 		expect(matches).not.toBe(null);
@@ -454,15 +450,16 @@ describe("Framework matching", () => {
 	});
 });
 
-describe("Framework import path", () => {
-	test("default", () => {
-		const path = frameworkImportPath("default", { importMode: "esm" });
-		expect(path).toBe("/icons/");
-	});
-
-	test("react", () => {
-		const path = frameworkImportPath("react", { importMode: "cjs" });
-		expect(path).toBe("/dist/cjs/icons/");
+describe("Framework import path (dynamic)", () => {
+	const libraries = Object.keys(devDependencies).filter(dep => dep.includes("lucide"));
+	const icons = ["TestTube"];
+	describe.concurrent.for(icons)("$0 should resolve for all frameworks", icon => {
+		test.for(libraries)("Resolving for $0", (library, { expect, skip }) => {
+			skip(!supportedLibraries.has(library), `${library} is unsupported`);
+			expect(
+				existsSync(fileURLToPath(import.meta.resolve(`${library}/icons/${iconCompToDashed(icon)}`)))
+			).toBe(true);
+		});
 	});
 });
 
@@ -483,6 +480,15 @@ describe("End-to-end", () => {
 		);
 		expect(transformed).not.toBe(undefined);
 		expect(transformed.code).toBe(`import Icon1 from "@lucide/svelte/icons/icon-1";`);
+	});
+
+	test("single new unsupported import with single icon", () => {
+		const code = `import { Icon1  } from "@lucide/lab";`;
+		const transformed = /** @type {import("vite").TransformResult} */ (
+			plugin().transform(code, "file.svelte")
+		);
+		expect(transformed).not.toBe(undefined);
+		expect(transformed.code).toBe(code);
 	});
 
 	test("single import with setLucideProps", () => {
@@ -563,10 +569,10 @@ describe("End-to-end", () => {
 		expect(transformed.code).toBe(`
 		import { Thing } from "another-package";
 		import Named from "another-package";
-		import Icon2 from "lucide-react/dist/esm/icons/icon-2"
+		import Icon2 from "lucide-react/icons/icon-2"
 		import { Thing2 } from "another-package";
 		import { setLucideProps } from "lucide-react"
-		import Icon7 from "lucide-react/dist/esm/icons/icon-7"
+		import Icon7 from "lucide-react/icons/icon-7"
 		import type { Thing3 } from "lucide-react";
 		import Icon4 from "lucide-svelte/icons/icon-4"
 		import type { One } from "@lucide/svelte";

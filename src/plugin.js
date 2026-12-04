@@ -1,7 +1,14 @@
 import renamedReplacementsModules from "./renamedModules.js";
 import MagicString from "magic-string";
 
-const ignoredPaths = ["/node_modules/", "/.svelte-kit/"];
+export const supportedLibraries = new Set([
+	"@lucide/astro",
+	"@lucide/solid",
+	"@lucide/svelte",
+	"lucide-react",
+	"lucide-solid",
+	"lucide-svelte"
+]);
 const TYPE_PREFIX = "type ";
 
 /** @typedef {{ name: string; importName: string }} Module */
@@ -56,47 +63,15 @@ export function iconCompToDashed(component) {
 	return renamedReplacementsModules[computedDashed] ?? computedDashed;
 }
 
-/**
- * Returns the import path for a specific Lucide framework
- * @param framework {string} The Lucide framework
- * @param options {Options} The plugin options
- * @return {string} The import path for the Lucide framework
- */
-export function frameworkImportPath(framework, options) {
-	switch (framework) {
-		case "react":
-		case "vue":
-		case "vue-next":
-		case "preact":
-			return `/dist/${options.importMode}/icons/`;
-		default:
-			return "/icons/";
-	}
-}
-
 export const importsMatcher =
-	/^(\s*)import\s+\{([^}]*)}\s+from\s+(["'])(lucide-|@lucide\/)(?!lab\b)(\S+)["'](.*)$/gm;
-
-/**
- * @typedef {Object} Options
- * @property {"cjs" | "esm"} [importMode="esm"] The import type for CJS-compatible frameworks
- */
-
-/**
- * The default plugin options
- * @type {Options}
- */
-const defaultOptions = {
-	importMode: "esm"
-};
+	/^(\s*)import\s+\{([^}]*)}\s+from\s+(["'])(lucide-|@lucide\/)([a-z\d-]+)["'](.*)$/gm;
 
 /**
  * The Vite plugin that preprocesses imports to optimize Lucide icons
  * @param options {Options} The plugin options
  * @return {import("vite").Plugin}
  */
-export function plugin(options = defaultOptions) {
-	const mergedOptions = { ...defaultOptions, ...options };
+export function plugin() {
 	return {
 		name: "vite-plugin-lucide-preprocess",
 		enforce: "pre",
@@ -106,7 +81,7 @@ export function plugin(options = defaultOptions) {
 			s.replace(
 				importsMatcher,
 				/**
-				 * @param _ The whole matched string
+				 * @param match The whole matched string
 				 * @param initialSpacing {string} The spacing before the matched import statement
 				 * @param modulesStr {string} The imported icons as a raw string
 				 * @param quote {string} The quote used in the import statement (either ' or ")
@@ -115,7 +90,8 @@ export function plugin(options = defaultOptions) {
 				 * @param lineEnding {string} The end of the line of the matched import statement (often a semicolon)
 				 * @return The optimized import statement(s)
 				 */
-				(_, initialSpacing, modulesStr, quote, importStyle, framework, lineEnding) => {
+				(match, initialSpacing, modulesStr, quote, importStyle, framework, lineEnding) => {
+					if (!supportedLibraries.has(`${importStyle}${framework}`)) return match;
 					const [modules, types] = rawModulesToLists(modulesStr);
 					const [preserved, icons] = modules
 						.filter(({ importName }) => importName[0])
@@ -137,10 +113,7 @@ export function plugin(options = defaultOptions) {
 					const moduleImports = icons
 						.map(
 							m =>
-								`${initialSpacing}import ${m.name} from ${quote}${importStyle}${framework}${frameworkImportPath(
-									framework,
-									mergedOptions
-								)}${iconCompToDashed(m.importName)}${quote}${lineEnding.trimEnd()}`
+								`${initialSpacing}import ${m.name} from ${quote}${importStyle}${framework}/icons/${iconCompToDashed(m.importName)}${quote}${lineEnding.trimEnd()}`
 						)
 						.join(initialSpacing.includes("\n") ? "" : "\n");
 					const typesStr = types
