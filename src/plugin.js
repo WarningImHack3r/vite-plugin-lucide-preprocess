@@ -43,6 +43,12 @@ export function rawModulesToLists(rawModules) {
 	];
 }
 
+const CAPS_OR_DIGIT_REGEX = /[A-Z\d]/g;
+const DIGIT_X_DIGIT_REGEX = /(\d+)x-(\d+)/;
+const CLOCK_NN_REGEX = /(clock)-(\d)-(\d)/;
+const LUCIDE_PREFIX_REGEX = /^lucide-/;
+const ICON_SUFFIX_REGEX = /-icon$/;
+
 /**
  * Converts a PascalCase icon component name to a dashed string
  * (e.g. `IconComp` to `icon-comp`)
@@ -53,15 +59,15 @@ export function iconCompToDashed(component) {
 	const computedDashed = component
 		.split(" ")[0] // take only the first part if there's an alias
 		// transform "IconComp" to "icon-comp"
-		.replace(/[A-Z\d]/g, (match, offset) => (offset > 0 ? "-" : "") + match.toLowerCase())
+		.replace(CAPS_OR_DIGIT_REGEX, (match, offset) => (offset > 0 ? "-" : "") + match.toLowerCase())
 		// fix for NxN icons
-		.replace(/(\d)x-(\d)/, (_, a, b) => `${a}x${b}`)
+		.replace(DIGIT_X_DIGIT_REGEX, (_, a, b) => `${a}x${b}`)
 		// exception for ClockNN
-		.replace(/clock-(\d)-(\d)/, (_, a, b) => `clock-${a}${b}`)
+		.replace(CLOCK_NN_REGEX, (_, name, a, b) => `${name}-${a}${b}`)
 		// remove the Lucide prefix
-		.replace(/^lucide-/, "")
+		.replace(LUCIDE_PREFIX_REGEX, "")
 		// remove the "Icon" suffix
-		.replace(/-icon$/, "");
+		.replace(ICON_SUFFIX_REGEX, "");
 	return renamedReplacementsModules[computedDashed] ?? computedDashed;
 }
 
