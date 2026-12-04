@@ -1,7 +1,7 @@
 {
 	"name": "vite-plugin-lucide-preprocess",
 	"description": "A Vite plugin to tree-shake your Lucide icons.",
-	"version": "1.18.0",
+	"version": "1.19.0",
 	"author": {
 		"url": "https://github.com/WarningImHack3r",
 		"name": "WarningImHack3r"
@@ -64,7 +64,7 @@
 		"@lucide/astro": "^1.87.0",
 		"@lucide/hono": "^1.87.0",
 		"@lucide/solid": "^1.87.0",
-		"@lucide/svelte": "^1.85.0",
+		"@lucide/svelte": "^1.87.0",
 		"@lucide/vue": "^1.87.0",
 		"lucide": "^1.87.0",
 		"lucide-angular": "^1.0.0",
