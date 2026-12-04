@@ -464,12 +464,25 @@ describe("Framework import path (dynamic)", () => {
 });
 
 describe("End-to-end", () => {
+	test.for([
+		"src/.ignored/file.js",
+		".ignored/file.js",
+		"src/_ignored/file.js",
+		"_ignored/file.js",
+		"src/node_modules/file.js",
+		"node_modules/file.js"
+	])("unsupported path segment: $0", filePath => {
+		const transformed = /** @type {import("vite").TransformResult} */ (
+			plugin().transform("", filePath)
+		);
+		expect(transformed).toBeUndefined();
+	});
 	test("single import with single icon", () => {
 		const code = `import { Icon1 } from "lucide-svelte";`;
 		const transformed = /** @type {import("vite").TransformResult} */ (
 			plugin().transform(code, "file.svelte")
 		);
-		expect(transformed).not.toBe(undefined);
+		expect(transformed).toBeDefined();
 		expect(transformed.code).toBe(`import Icon1 from "lucide-svelte/icons/icon-1";`);
 	});
 
@@ -478,7 +491,7 @@ describe("End-to-end", () => {
 		const transformed = /** @type {import("vite").TransformResult} */ (
 			plugin().transform(code, "file.svelte")
 		);
-		expect(transformed).not.toBe(undefined);
+		expect(transformed).toBeDefined();
 		expect(transformed.code).toBe(`import Icon1 from "@lucide/svelte/icons/icon-1";`);
 	});
 
@@ -487,7 +500,7 @@ describe("End-to-end", () => {
 		const transformed = /** @type {import("vite").TransformResult} */ (
 			plugin().transform(code, "file.svelte")
 		);
-		expect(transformed).not.toBe(undefined);
+		expect(transformed).toBeDefined();
 		expect(transformed.code).toBe(code);
 	});
 
@@ -496,7 +509,7 @@ describe("End-to-end", () => {
 		const transformed = /** @type {import("vite").TransformResult} */ (
 			plugin().transform(code, "file.svelte")
 		);
-		expect(transformed).not.toBe(undefined);
+		expect(transformed).toBeDefined();
 		expect(transformed.code).toBe(`import { setLucideProps } from "@lucide/svelte";`);
 	});
 
@@ -507,7 +520,7 @@ describe("End-to-end", () => {
 		const transformed = /** @type {import("vite").TransformResult} */ (
 			plugin().transform(code, "file.svelte")
 		);
-		expect(transformed).not.toBe(undefined);
+		expect(transformed).toBeDefined();
 		expect(transformed.code).eq(`
 		import type { One, Icon2 as Thing } from "lucide-svelte";
 		import Icon1 from "lucide-svelte/icons/icon-1";
@@ -527,7 +540,7 @@ describe("End-to-end", () => {
 		const transformed = /** @type {import("vite").TransformResult} */ (
 			plugin().transform(code, "file.svelte")
 		);
-		expect(transformed).not.toBe(undefined);
+		expect(transformed).toBeDefined();
 		expect(transformed.code).toBe(code);
 	});
 
@@ -541,7 +554,7 @@ describe("End-to-end", () => {
 		const transformed = /** @type {import("vite").TransformResult} */ (
 			plugin().transform(code, "file.svelte")
 		);
-		expect(transformed).not.toBe(undefined);
+		expect(transformed).toBeDefined();
 		expect(transformed.code).toBe(`
 		import { Thing } from "another-package";
 		import Icon2 from "lucide-svelte/icons/icon-2";
@@ -565,7 +578,7 @@ describe("End-to-end", () => {
 		const transformed = /** @type {import("vite").TransformResult} */ (
 			plugin().transform(code, "file.svelte")
 		);
-		expect(transformed).not.toBe(undefined);
+		expect(transformed).toBeDefined();
 		expect(transformed.code).toBe(`
 		import { Thing } from "another-package";
 		import Named from "another-package";

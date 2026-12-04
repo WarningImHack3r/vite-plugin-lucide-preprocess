@@ -1,5 +1,6 @@
 import renamedReplacementsModules from "./renamedModules.js";
 import MagicString from "magic-string";
+import { sep } from "node:path";
 
 export const supportedLibraries = new Set([
 	"@lucide/astro",
@@ -9,6 +10,7 @@ export const supportedLibraries = new Set([
 	"lucide-solid",
 	"lucide-svelte"
 ]);
+const ignoredSegments = [/node_modules/, /^[._]\S*/];
 const TYPE_PREFIX = "type ";
 
 /** @typedef {{ name: string; importName: string }} Module */
@@ -76,7 +78,7 @@ export function plugin() {
 		name: "vite-plugin-lucide-preprocess",
 		enforce: "pre",
 		transform: (code, path) => {
-			if (ignoredPaths.some(p => path.includes(p))) return;
+			if (path.split(sep).some(s => ignoredSegments.some(i => i.test(s)))) return;
 			const s = new MagicString(code);
 			s.replace(
 				importsMatcher,
