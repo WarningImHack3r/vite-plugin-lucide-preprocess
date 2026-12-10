@@ -51,7 +51,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up vp
-        uses: voidzero-dev/setup-vp@v1.22.0
+        uses: voidzero-dev/setup-vp@v1.22.1
 
       - name: Build
         run: vp run build
