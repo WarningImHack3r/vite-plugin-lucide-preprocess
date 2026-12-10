@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up vp
-        uses: voidzero-dev/setup-vp@v1.22.0
+        uses: voidzero-dev/setup-vp@v1.22.1
 
       - name: Build
         run: vp run build
@@ -39,7 +39,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up vp
-        uses: voidzero-dev/setup-vp@v1.22.0
+        uses: voidzero-dev/setup-vp@v1.22.1
 
       - name: Build
         run: vp run build
@@ -59,7 +59,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up vp
-        uses: voidzero-dev/setup-vp@v1.22.0
+        uses: voidzero-dev/setup-vp@v1.22.1
 
       - name: Test
         run: vp test
@@ -82,7 +82,7 @@ jobs:
           persist-credentials: true # needed for later commit
 
       - name: Set up vp
-        uses: voidzero-dev/setup-vp@v1.22.0
+        uses: voidzero-dev/setup-vp@v1.22.1
 
       - name: Empty replacements file
         # This is necessary because we want to regenerate the entire map
