@@ -32,22 +32,22 @@ importers:
     devDependencies:
       '@lucide/angular':
         specifier: ^1.87.0
-        version: 1.87.0(@angular/common@21.2.26(@angular/core@21.2.26(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.26(rxjs@7.8.2))
+        version: 1.90.0(@angular/common@21.2.26(@angular/core@21.2.26(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.26(rxjs@7.8.2))
       '@lucide/astro':
         specifier: ^1.87.0
-        version: 1.87.0(astro@7.4.13(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))
+        version: 1.90.0(astro@7.4.13(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))
       '@lucide/hono':
         specifier: ^1.87.0
-        version: 1.87.0(hono@4.13.23)
+        version: 1.90.0(hono@4.13.23)
       '@lucide/solid':
         specifier: ^1.87.0
-        version: 1.87.0
+        version: 1.90.0
       '@lucide/svelte':
         specifier: ^1.87.0
-        version: 1.87.0(svelte@5.53.7)
+        version: 1.90.0(svelte@5.53.7)
       '@lucide/vue':
         specifier: ^1.87.0
-        version: 1.87.0
+        version: 1.90.0
       lucide:
         specifier: ^1.87.0
         version: 1.87.0
@@ -59,16 +59,16 @@ importers:
         version: 0.556.0(astro@7.4.13(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))
       lucide-preact:
         specifier: ^1.87.0
-        version: 1.87.0(preact@11.2.0)
+        version: 1.90.0(preact@11.2.0)
       lucide-react:
         specifier: ^1.87.0
-        version: 1.87.0(react@19.3.1)
+        version: 1.90.0(react@19.3.1)
       lucide-solid:
         specifier: ^1.87.0
-        version: 1.87.0
+        version: 1.90.0
       lucide-static:
         specifier: ^1.87.0
-        version: 1.87.0
+        version: 1.90.0
       lucide-svelte:
         specifier: ^1.0.1
         version: 1.0.1(svelte@5.53.7)
@@ -507,34 +507,34 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lucide/angular@1.87.0':
-    resolution: {integrity: sha512-AaS7Tmv+FJbmYzLBXzRyaPHf/KhdhPFMqKrHC6J0yW9Vc4itCvgD1k5A4stKDLXgRroPL9z4OCplabhzxXQjTQ==}
+  '@lucide/angular@1.90.0':
+    resolution: {integrity: sha512-JXNSP4XT5EuqrX/pqV9v2C68oIEbY62hGPCH/EoajCbBauRHoRGKqw6tiQHdagkzln/4ocpDDcMvvfZqIyEoNQ==}
     peerDependencies:
       '@angular/common': '>=17.0.0'
       '@angular/core': '>=17.0.0'
 
-  '@lucide/astro@1.87.0':
-    resolution: {integrity: sha512-taiw3ZL5uugYLcjlv112ei+bJ8h7NHJf5A0gR8x9j5i06Ts8so1DoTCGpWbsLIps5w9bM+WSKLjHudTYmGzzPw==}
+  '@lucide/astro@1.90.0':
+    resolution: {integrity: sha512-1R+/nAdk2Cun9vIvQ8VZvFskyx/XlYm3UvDwaky9ztFpGT22RO00IFi1fre8KP68fXy54szXxa9dvgMzPs+OHA==}
     peerDependencies:
       astro: ^4 || ^5 || ^6 || ^7
 
-  '@lucide/hono@1.87.0':
-    resolution: {integrity: sha512-wUq80/fnBSARDkE6tlDwnQmH3wLUoEW2Sq3vlTXkXWvOafTnkC+/wgSaKa4lL1p3i5KGA5gAcTZgMXd1EnoFew==}
+  '@lucide/hono@1.90.0':
+    resolution: {integrity: sha512-0m6EQ3EQ7Ud6NXUHi0EfEagWc3HJjtEdJ8KlnVG2IWKYK29jCussri96RAaLpH6oOzkzbwFNMczhavagOEDYOQ==}
     peerDependencies:
       hono: ^4.0.0
 
-  '@lucide/solid@1.87.0':
-    resolution: {integrity: sha512-zpvgVpmhOtxsa4zEe+T/sLRdP9YlOVl+kEEF7LD0QuGwZiEKmLvAR0v+8JwYEYYo+PrdeWy61zTiaH0QilC+Wg==}
+  '@lucide/solid@1.90.0':
+    resolution: {integrity: sha512-1Uvqowaec/BK9W/Zvqhc2KYGJZIcfEDSCpb7/G1eh/RkhVEn/qqJvagHic/MB4T8X8sXkp0WWy9B2PmMcEosrg==}
     peerDependencies:
       solid-js: ^2.0.0-rc.0
 
-  '@lucide/svelte@1.87.0':
-    resolution: {integrity: sha512-kGHC6/Q94uvpSD+rull5WG5zRc3lufOH0vMtRV1+y2wMX52rAfhFB6Rz8J1PNvMpHTXFQIWvS8nHH3D2HLXxnw==}
+  '@lucide/svelte@1.90.0':
+    resolution: {integrity: sha512-4qiHgjcqWSkh5EM3B9X1HvR5VJ/ni1f7T0GzMDoHY7hYA6nTwi+rMmT9QfZQCsqgbpriXPpcOYdT/4yWe+AXbA==}
     peerDependencies:
       svelte: ^5
 
-  '@lucide/vue@1.87.0':
-    resolution: {integrity: sha512-eQZMGUzcm7fZE3Mto3t9q/pMA5/kYK1xF87SGXm6Po/RlY6FowyhrWN3kav/0V/jERe7dhARrXxHkQhCwRJkAQ==}
+  '@lucide/vue@1.90.0':
+    resolution: {integrity: sha512-N+WSHIm3NRnQsKgiNEwhp9UTXfVxUq2DNjJmGCEbdN/UVHlNVQgTYwqtWoOr3FEWT0QLUoOrdozyECWAvrg+Cg==}
     peerDependencies:
       vue: '>=3.0.1'
 
@@ -2002,13 +2002,13 @@ packages:
     peerDependencies:
       astro: '>=2.7.1'
 
-  lucide-preact@1.87.0:
-    resolution: {integrity: sha512-AscHSV1hkWSl3YnYlQ+2p/MdIeSYVorX3b2lyBp9V5W3+MmwpKd7tJmIVank7sL3PrSFP1paE8pKByZOlCqzKQ==}
+  lucide-preact@1.90.0:
+    resolution: {integrity: sha512-XhuUwMctHYLAZEkVBIWLXZwFIt9tWS0IX5S3yGu5MxFXbIN3tfrIxaXBci9cx4qeEJJaVaho21b0tixQ2iIO+g==}
     peerDependencies:
       preact: ^10.27.2 || ^11.0.0-0
 
-  lucide-react@1.87.0:
-    resolution: {integrity: sha512-SknCZh7z3kMrElgPqccejETuS8GQwm69UoISu9XyeyXZIXdVUmrBukvbfAsy81JwrrojoiyZmnYRo/uzABIpFw==}
+  lucide-react@1.90.0:
+    resolution: {integrity: sha512-XI8n7p0/a/mayznuOyYTGudRESzIJcjJfQkZw7/leue3gAjr7wQYcSNnrI1ZY05avg9c1mbyOm+JobTKmfq5nw==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -2016,13 +2016,13 @@ packages:
       '@types/react':
         optional: true
 
-  lucide-solid@1.87.0:
-    resolution: {integrity: sha512-R+o8+fHsTk9SLrWnEjS/ctu5sY91136Plp4R7CgcZuXeECZg9CsNf4BBcrCB1l0xZAVMF7HxFXccwiAx93oWXQ==}
+  lucide-solid@1.90.0:
+    resolution: {integrity: sha512-B+tBm+y61t3jjIhhFiiag+y4qEsgVhPBsJuJb7JOZq9LoRcID/4HQl87JCXr5NXWa6WWzmuxfYi/ktlikOewvw==}
     peerDependencies:
       solid-js: ^1.4.7
 
-  lucide-static@1.87.0:
-    resolution: {integrity: sha512-PqBn/aXv1MQLE18HqRO9iBzaH7nehke0Yu9B1Js/PFv0penav2j7LcyHr7lf30ssB1cNjW13OkuYmFfOwYGj+g==}
+  lucide-static@1.90.0:
+    resolution: {integrity: sha512-GTh4j6E/Cz8FQzR20fUh7kQ6IwZ2rGE9hxCYdFhgxUdxSyeOoPqLrcQWNeFqNLUpYXulNhtuWZn3U365bho1ig==}
 
   lucide-svelte@1.0.1:
     resolution: {integrity: sha512-WvzZgk0pqzgda+AErLvgWxHkfg/+GgUwqKMRHvzt0IqyMdmyEDzDCk3Z+Wo/3y753oIgx8u9Q4eUbWkghFa8Jg==}
@@ -2970,27 +2970,27 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lucide/angular@1.87.0(@angular/common@21.2.26(@angular/core@21.2.26(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.26(rxjs@7.8.2))':
+  '@lucide/angular@1.90.0(@angular/common@21.2.26(@angular/core@21.2.26(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.26(rxjs@7.8.2))':
     dependencies:
       '@angular/common': 21.2.26(@angular/core@21.2.26(rxjs@7.8.2))(rxjs@7.8.2)
       '@angular/core': 21.2.26(rxjs@7.8.2)
       tslib: 2.9.1
 
-  '@lucide/astro@1.87.0(astro@7.4.13(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))':
+  '@lucide/astro@1.90.0(astro@7.4.13(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))':
     dependencies:
       astro: 7.4.13(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1)
 
-  '@lucide/hono@1.87.0(hono@4.13.23)':
+  '@lucide/hono@1.90.0(hono@4.13.23)':
     dependencies:
       hono: 4.13.23
 
-  '@lucide/solid@1.87.0': {}
+  '@lucide/solid@1.90.0': {}
 
-  '@lucide/svelte@1.87.0(svelte@5.53.7)':
+  '@lucide/svelte@1.90.0(svelte@5.53.7)':
     dependencies:
       svelte: 5.53.7
 
-  '@lucide/vue@1.87.0': {}
+  '@lucide/vue@1.90.0': {}
 
   '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)':
     dependencies:
@@ -4044,17 +4044,17 @@ snapshots:
     dependencies:
       astro: 7.4.13(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1)
 
-  lucide-preact@1.87.0(preact@11.2.0):
+  lucide-preact@1.90.0(preact@11.2.0):
     dependencies:
       preact: 11.2.0
 
-  lucide-react@1.87.0(react@19.3.1):
+  lucide-react@1.90.0(react@19.3.1):
     dependencies:
       react: 19.3.1
 
-  lucide-solid@1.87.0: {}
+  lucide-solid@1.90.0: {}
 
-  lucide-static@1.87.0: {}
+  lucide-static@1.90.0: {}
 
   lucide-svelte@1.0.1(svelte@5.53.7):
     dependencies:
