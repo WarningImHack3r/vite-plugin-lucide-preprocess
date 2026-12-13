@@ -11,7 +11,7 @@
 	"packageRules": [
 		{
 			"matchManagers": ["github-actions", "npm"],
-			"excludePackagePatterns": ["^@?lucide[-/]"],
+			"excludePackagePatterns": ["^@?lucide[-/]?"],
 			"groupName": "{{manager}}",
 			"addLabels": ["{{manager}}"]
 		},
