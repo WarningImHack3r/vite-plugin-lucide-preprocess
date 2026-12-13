@@ -45,7 +45,6 @@ export function rawModulesToLists(rawModules) {
 
 const CAPS_OR_DIGIT_REGEX = /[A-Z\d]/g;
 const DIGIT_X_DIGIT_REGEX = /(\d+)x-(\d+)/;
-const CLOCK_NN_REGEX = /(clock)-(\d)-(\d)/;
 const LUCIDE_PREFIX_REGEX = /^lucide-/;
 const ICON_SUFFIX_REGEX = /-icon$/;
 
@@ -62,8 +61,6 @@ export function iconCompToDashed(component) {
 		.replace(CAPS_OR_DIGIT_REGEX, (match, offset) => (offset > 0 ? "-" : "") + match.toLowerCase())
 		// fix for NxN icons
 		.replace(DIGIT_X_DIGIT_REGEX, (_, a, b) => `${a}x${b}`)
-		// exception for ClockNN
-		.replace(CLOCK_NN_REGEX, (_, name, a, b) => `${name}-${a}${b}`)
 		// remove the Lucide prefix
 		.replace(LUCIDE_PREFIX_REGEX, "")
 		// remove the "Icon" suffix

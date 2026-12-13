@@ -397,6 +397,7 @@ describe("Icon component name conversion", async () => {
 		expect(aliases.length).toBeGreaterThan(0);
 	});
 
+	// Rename the condition in the renaming script if you change the name of that test(s)!
 	test.for(modules)("Regular imports: $1 -> $2", ([_, component, dashedName], { expect }) => {
 		expect(iconCompToDashed(component)).eq(dashedName);
 	});
