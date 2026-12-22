@@ -8,6 +8,7 @@
 	],
 	"labels": ["dependencies"],
 	"postUpdateOptions": ["pnpmDedupe"],
+	"minimumReleaseAge": "1 day",
 	"packageRules": [
 		{
 			"matchManagers": ["github-actions", "npm"],
